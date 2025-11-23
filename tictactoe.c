@@ -1,9 +1,10 @@
 #include <stdio.h>
 
 void initialise(int size, char array[2 * size - 1][2 * size - 1]){
-    char (*ptr)[2 * size - 1] = array;
-    for(int i = 0; i < 2 * size - 1; i++){
-        for(int j = 0; j < 2 * size - 1; j++){
+    int x = 2 * size - 1;
+    char (*ptr)[x] = array;
+    for(int i = 0; i < x; i++){
+        for(int j = 0; j < x; j++){
             if(i % 2 != 0){
                 (*(ptr + i))[j] = '-';
             }else{
@@ -17,9 +18,10 @@ void initialise(int size, char array[2 * size - 1][2 * size - 1]){
     }
 }
 void displayGame(int size, char array[2 * size - 1][2 * size - 1]){
-    char (*ptr)[2 * size - 1] = array;
-    for(int i = 0; i < 2 * size - 1; i++){
-        for(int j = 0; j < 2 * size - 1; j++){
+    int x = 2 * size - 1;
+    char (*ptr)[x] = array;
+    for(int i = 0; i < x; i++){
+        for(int j = 0; j < x; j++){
             printf("%c", (*(ptr + i))[j]);
         }
         printf("\n");
@@ -93,25 +95,33 @@ int validate(int size, char array[2 * size - 1][2 * size - 1], int addRow, int a
     return 0;
 }
 int main(){
-    int size, end = 0, won = 0, addRow, addCol, added = 0, draw = 0;
+    int size, placed, end = 0, won = 0, addRow, addCol, added = 0, draw = 0;
     printf("Welcome to the Tic Tac Toe Game !\n");
+    printf("\n");
     printf("Enter the size of board you want: ");
     scanf("%d", &size);
     char arr[2 * size - 1][2 * size - 1];
     initialise(size, arr);
+    printf("\n");
     printf("Player 1 is \"x\" and Player 2 is \"o\"\n");
-
+    printf("\n");
     while(!end){
         displayGame(size, arr);
-        printf("Enter your cordinates Player 1: ");
-        scanf("%d %d", &addRow, &addCol);
-        addRow = (addRow - 1) * 2;
-        addCol = (addCol - 1) * 2;
-        if(addRow >= 0 && addRow < 2*size-1 && addCol >= 0 && addCol < 2*size-1 && arr[addRow][addCol] == ' '){
-            addTurn(size, arr, 'x', addRow, addCol);
-            added++;
-        }else{
-            printf("Invalid move\n");
+        printf("\n");
+        placed = 0;
+        while(placed == 0){
+            printf("Enter your cordinates Player 1: ");
+            scanf("%d%d", &addRow, &addCol);
+            printf("\n");
+            addRow = (addRow - 1) * 2;
+            addCol = (addCol - 1) * 2;
+            if(addRow >= 0 && addRow < 2*size-1 && addCol >= 0 && addCol < 2*size-1 && arr[addRow][addCol] == ' '){
+                addTurn(size, arr, 'x', addRow, addCol);
+                added++;
+                placed = 1;
+            }else{
+                printf("Invalid move\n");
+            }
         }
         end = validate(size, arr, addRow, addCol, 'x');
         if(end){
@@ -125,15 +135,21 @@ int main(){
             break;
         }
         displayGame(size, arr);
-        printf("Enter your cordinates Player 2: ");
-        scanf("%d %d", &addRow, &addCol);
-        addRow = (addRow - 1) * 2;
-        addCol = (addCol - 1) * 2;
-        if(addRow >= 0 && addRow < 2*size-1 && addCol >= 0 && addCol < 2*size-1 && arr[addRow][addCol] == ' '){
-            addTurn(size, arr, 'o', addRow, addCol);
-            added++;
-        }else{
-            printf("Invalid move\n");
+        placed = 0;
+        printf("\n");
+        while(placed == 0){
+            printf("Enter your cordinates Player 2: ");
+            scanf("%d%d", &addRow, &addCol);
+            printf("\n");
+            addRow = (addRow - 1) * 2;
+            addCol = (addCol - 1) * 2;
+            if(addRow >= 0 && addRow < 2*size-1 && addCol >= 0 && addCol < 2*size-1 && arr[addRow][addCol] == ' '){
+                addTurn(size, arr, 'o', addRow, addCol);
+                added++;
+                placed = 1;
+            }else{
+                printf("Invalid move\n");
+            }
         }
         end = validate(size, arr, addRow, addCol, 'o');
         if(end){
